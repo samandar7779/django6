@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+    <title>
+        {{ title }}
+    </title>
+</head>
+<body>
+
+<div class="container">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{% url 'home' %}">Navbar</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Link</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                           data-bs-toggle="dropdown" aria-expanded="false">
+                            Dropdown
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <li><a class="dropdown-item" href="#">Action</a></li>
+                            <li><a class="dropdown-item" href="#">Another action</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="#">Something else here</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link disabled" href="#" tabindex="-1" aria-disabled="true">Disabled</a>
+                    </li>
+                </ul>
+                <form class="d-flex">
+                    <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+                    <button class="btn btn-outline-success" type="submit">Search</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <div class="mt-5 d-flex justify-content-between" >
+        <div>
+            <div class="list-group">
+                {% for brand in  brands %}
+                <a href="{% url 'car_by_brand' brand.id %}"> class="list-group-item list-group-item-action">{{brand.name}}</a>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="col-8">
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                {% for car in cars%}
+                <div class="col">
+                    <div class="card h-100">
+                        {% if car.image %}
+                        <img src="{{ car.image.url }}" class="card-img-top" alt="...">
+                        {% else %}
+                        <img src="data:image/jpeg;base64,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" class="card-img-top" alt="...">
+                        {% endif %}
+                        <div class="card-body">
+
+                            <a href="{url 'detail'  book.id  }">
+                                <h5 class="card-title">{{car.name}}</h5>
+                            </a>
+                            <p class="card-text">{{car.text|truncatewords:10}}</p>
+                        </div>
+                        <div class="card-footer">
+                            <small class="text-muted">{{car.updated}}</small>
+                        </div>
+                    </div>
+                </div>
+                {%endfor%}
+            </div>
+        </div>
+    </div>
+
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+
+</body>
+</html>
